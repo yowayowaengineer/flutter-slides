@@ -289,8 +289,8 @@ class _ProfilePopup extends StatelessWidget {
 ///
 /// 丸の中の写真は [face]。既定は slide_kit の `me_absent_round.jpg`。
 /// 差し替えるときは、登壇側の `assets/images/` に置いて
-/// `face: AssetImage('assets/images/xxx.jpg')` を渡し、顔の位置を
-/// [faceFocus]、寄り具合を [faceZoom] で合わせる。
+/// `face: AssetImage('assets/images/xxx.jpg')` を渡す。正方形の写真を
+/// そのまま丸く切り抜く。顔に寄せたいときだけ [faceZoom] と [faceFocus] を使う。
 ///
 /// 丸の位置と大きさはスライドに対する割合で決めるので、16:9 でも 16:10 でも
 /// 右上の同じ場所に出る。
@@ -308,8 +308,8 @@ class AbsentPhotoIntroSlide extends FlutterDeckSlideWidget {
       'assets/images/me_absent_round.jpg',
       package: 'slide_kit',
     ),
-    this.faceFocus = const Offset(0.56, 0.36),
-    this.faceZoom = 1.8,
+    this.faceFocus = const Offset(0.5, 0.5),
+    this.faceZoom = 1,
     this.faceDiameterFraction = 0.26,
     this.faceMarginFraction = const Offset(0.04, 0.06),
     this.title = '👋 よわよわエンジニア is 誰',
@@ -337,10 +337,10 @@ class AbsentPhotoIntroSlide extends FlutterDeckSlideWidget {
   /// 右上の丸に入れる顔写真（正方形を想定）。
   final ImageProvider face;
 
-  /// 顔の中心（写真内の割合 0..1）。丸の真ん中に来るように写真をずらす。
+  /// [faceZoom] で寄せるときの中心（写真内の割合 0..1）。
   final Offset faceFocus;
 
-  /// 写真をどれだけ寄せるか。1 で写真全体が丸に収まる。
+  /// 写真をどれだけ寄せるか。既定の 1 は写真をそのまま丸く切り抜く。
   final double faceZoom;
 
   /// 丸の直径（スライドの高さに対する割合）。
