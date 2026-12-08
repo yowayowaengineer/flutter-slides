@@ -531,9 +531,8 @@ class TimelineContent extends StatelessWidget {
                       entry.time,
                       style: SlideTextStyles.code.copyWith(
                         fontSize: 40,
-                        color: entry.highlight
-                            ? AppColors.pink
-                            : AppColors.blue,
+                        color:
+                            entry.highlight ? AppColors.pink : AppColors.blue,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -543,8 +542,7 @@ class TimelineContent extends StatelessWidget {
                     height: 20,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color:
-                          entry.highlight ? AppColors.pink : AppColors.blue,
+                      color: entry.highlight ? AppColors.pink : AppColors.blue,
                     ),
                   ),
                   const SizedBox(width: SlideSpacing.lg),

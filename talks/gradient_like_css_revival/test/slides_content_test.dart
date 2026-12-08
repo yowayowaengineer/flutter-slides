@@ -38,7 +38,8 @@ void main() {
           summary: 'Android の namespace 対応（マージしたのに未リリース）',
           who: '2024',
         ),
-        ArrivedItem(kind: 'Issue', number: 6, summary: '毎回文字列を解析すると重くない？', who: ''),
+        ArrivedItem(
+            kind: 'Issue', number: 6, summary: '毎回文字列を解析すると重くない？', who: ''),
       ],
     ),
     'title': const TitleContent(
