@@ -422,7 +422,7 @@ class TitleContent extends StatelessWidget {
         ),
         const SizedBox(height: SlideSpacing.xl),
         Text(
-          'このタイトルの色は ↓ の CSS をそのまま渡しています',
+          'このタイトルの色は ↓ の 1 行で作っています',
           style: SlideTextStyles.caption.copyWith(fontSize: 26),
         ),
         const SizedBox(height: SlideSpacing.sm),
@@ -721,6 +721,61 @@ class _BddContentState extends State<BddContent> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// 1.x と 2.0.0 の書き方を上下に並べる。2.0.0 の 1 行が長いので、左右では
+/// なく上下にして横幅を確保する。
+class BeforeAfterCodeContent extends StatelessWidget {
+  const BeforeAfterCodeContent({
+    super.key,
+    required this.title,
+    required this.beforeLabel,
+    required this.beforeCode,
+    required this.afterLabel,
+    required this.afterCode,
+    this.note,
+  });
+
+  final String title;
+  final String beforeLabel;
+  final String beforeCode;
+  final String afterLabel;
+  final String afterCode;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
+    final note = this.note;
+    return SlideFrame(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SlideHeading(title),
+          const SizedBox(height: SlideSpacing.md),
+          Expanded(
+            flex: 5,
+            child: CodeCard(filename: beforeLabel, code: beforeCode),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: Icon(
+              Icons.arrow_downward_rounded,
+              color: AppColors.blue,
+              size: 48,
+            ),
+          ),
+          Expanded(
+            flex: 4,
+            child: CodeCard(filename: afterLabel, code: afterCode),
+          ),
+          if (note != null) ...[
+            const SizedBox(height: SlideSpacing.md),
+            Text(note, style: SlideTextStyles.caption),
+          ],
+        ],
+      ),
     );
   }
 }

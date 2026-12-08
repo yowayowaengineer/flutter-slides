@@ -55,6 +55,14 @@ void main() {
       ],
       note: '朝に始めて、お昼過ぎには 2.0.0 がマージされていた',
     ),
+    'before-after': const BeforeAfterCodeContent(
+      title: 'title',
+      beforeLabel: '1.x',
+      beforeCode: 'before',
+      afterLabel: '2.0.0',
+      afterCode: 'after',
+      note: 'note',
+    ),
     'bdd': const BddContent(),
     'compression': const CompressionContent(
       before: '放置 4年半 のところを 半日で',

@@ -219,20 +219,20 @@ List<FlutterDeckSlideWidget> get slides => [
         ],
       ).asSlide('/v1-1-0'),
 
-      const CodeComparisonLayout(
-        title: '2.0.0: CSS の文字列をそのまま',
-        badLabel: '1.x',
-        goodLabel: '2.0.0',
-        badCode: '''linearGradient(162.42, [
+      const BeforeAfterCodeContent(
+        title: '2.0.0: CSS の値をそのまま',
+        beforeLabel: '1.x',
+        beforeCode: '''linearGradient(162.42, [
   '#FFE5C5 17.61%',
   '#D2B38B 50.22%',
   '#F1DDC3 83.52%',
 ]);''',
-        goodCode: '''linearGradient(
+        afterLabel: '2.0.0（デザインツールの値をそのまま）',
+        afterCode: '''linearGradient(
   '$goldCss',
 );''',
-        note: 'background: の行ごとでも OK。px・カラーヒント・rgb() / hsl()・repeating にも対応',
-        fontSize: 30,
+        note: 'linear-gradient() ごと・background: の行ごとでも OK。'
+            'px・カラーヒント・rgb() / hsl()・repeating にも対応',
       ).asSlide('/v2-0-0'),
 
       // ══════════ 見どころ（4分）══════════

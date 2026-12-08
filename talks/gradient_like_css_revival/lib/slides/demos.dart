@@ -17,12 +17,12 @@ class CssPreset {
 
 const cssPresets = [
   CssPreset('デザインツールの CSS', goldCss),
-  CssPreset('to top right', 'linear-gradient(to top right, #EF97B0, #5EC9F7)'),
+  CssPreset('to top right', 'to top right, #EF97B0, #5EC9F7'),
   CssPreset(
     'rgb() / hsl()',
-    'linear-gradient(90deg, rgb(255 136 0 / 80%), hsl(200deg 90% 60%))',
+    '90deg, rgb(255 136 0 / 80%), hsl(200deg 90% 60%)',
   ),
-  CssPreset('カラーヒント', 'linear-gradient(90deg, red, 20%, blue)'),
+  CssPreset('カラーヒント', '90deg, red, 20%, blue'),
   CssPreset(
     'background: の行ごと',
     'background: linear-gradient(45deg, #E66465, #9198E5);',
@@ -32,7 +32,7 @@ const cssPresets = [
     'repeating-linear-gradient(45deg, #EF97B0 0px, #EF97B0 20px, '
         '#5EC9F7 20px, #5EC9F7 40px)',
   ),
-  CssPreset('わざと間違える', 'linear-gradient(45deg, red, bleu)'),
+  CssPreset('わざと間違える', '45deg, red, bleu'),
 ];
 
 /// 箱の形。長方形にすると「CSS と同じ角度か」が分かる。
@@ -47,7 +47,7 @@ enum PreviewShape {
   final double aspectRatio;
 }
 
-/// CSS の文字列を入力すると、その場で `linearGradient()` に渡して描く。
+/// `linearGradient('…')` の中身を入力すると、その場で描く。
 ///
 /// 書き間違えると、2.0.0 の `FormatException`（どこが違うかを ^ で示す）を
 /// そのまま表示する。
@@ -147,14 +147,30 @@ class _CssPlaygroundState extends State<CssPlayground> {
           decoration: InputDecoration(
             filled: true,
             fillColor: const Color(0xFF161B22),
-            prefixIcon: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Icon(Icons.code, color: AppColors.blue, size: 36),
+            // 入力欄そのものを `linearGradient('…')` の呼び出しに見せる。
+            prefixIcon: Padding(
+              padding: const EdgeInsets.only(left: 24),
+              child: Text(
+                "linearGradient('",
+                style: SlideTextStyles.code.copyWith(
+                  fontSize: 30,
+                  color: AppColors.blue,
+                ),
+              ),
             ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 24,
+            prefixIconConstraints: const BoxConstraints(),
+            suffixIcon: Padding(
+              padding: const EdgeInsets.only(right: 24),
+              child: Text(
+                "')",
+                style: SlideTextStyles.code.copyWith(
+                  fontSize: 30,
+                  color: AppColors.blue,
+                ),
+              ),
             ),
+            suffixIconConstraints: const BoxConstraints(),
+            contentPadding: const EdgeInsets.symmetric(vertical: 24),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide.none,
@@ -292,7 +308,7 @@ class AngleComparison extends StatelessWidget {
           const SizedBox(height: SlideSpacing.md),
           Expanded(
             child: _row(
-              css: 'linear-gradient(45deg, red, blue)',
+              css: '45deg, red, blue',
               legacy: legacyLinearGradient(
                 45,
                 colors: const [Color(0xFFFF0000), Color(0xFF0000FF)],
@@ -347,7 +363,7 @@ class AngleComparison extends StatelessWidget {
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              css.replaceFirst('linear-gradient(', 'linear-gradient(\n  '),
+              css.replaceAll(', ', ',\n'),
               style: SlideTextStyles.code.copyWith(fontSize: 22),
             ),
           ),
