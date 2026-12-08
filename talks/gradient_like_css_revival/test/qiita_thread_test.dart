@@ -70,7 +70,9 @@ void main() {
       findsOneWidget,
     );
 
+    // 最後のコメントのあとの → で次のスライドへ（切り替えを待つ）。
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('next'), findsOneWidget);
     expect(tester.takeException(), isNull);
