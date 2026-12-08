@@ -8,6 +8,7 @@ on:
     branches: ['claude/**']
     paths:
       - 'talks/gradient_like_css_revival/**'
+      - 'talks/flutterkaigi_mini_lt/**'
       - 'packages/slide_kit/**'
       - 'pubspec.yaml'
       - '.github/workflows/check-talk.yml'
@@ -16,9 +17,15 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # slide_kit を変えたときに、既存の登壇も壊れていないかを一緒に見る。
+        talk: [gradient_like_css_revival, flutterkaigi_mini_lt]
+    name: check (${{ matrix.talk }})
     defaults:
       run:
-        working-directory: talks/gradient_like_css_revival
+        working-directory: talks/${{ matrix.talk }}
     steps:
       - uses: actions/checkout@v4
 

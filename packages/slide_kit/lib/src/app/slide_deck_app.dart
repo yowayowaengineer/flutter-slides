@@ -12,6 +12,10 @@ import '../theme/slide_theme.dart';
 /// キーボードショートカット・デザインサイズ 1920x1080）でラップする。
 /// 登壇側は基本これに [slides] を渡すだけでよい。
 ///
+/// スライドは既定で 16:9（1920x1080）の固定サイズで組み、画面に合わせて
+/// 拡大縮小する。16:10 のノートやブラウザのバーで縦が詰まった窓では、
+/// 上下（または左右）に余白が付くだけで、レイアウトははみ出さない。
+///
 /// ```dart
 /// void main() => runApp(SlideDeckApp(slides: slides));
 /// ```
@@ -25,6 +29,7 @@ class SlideDeckApp extends StatelessWidget {
     this.designSize = const Size(1920, 1080),
     this.showSlideNumbers = true,
     this.transition = const FlutterDeckTransition.fade(),
+    this.slideSize,
   });
 
   /// 表示するスライド一覧。
@@ -48,6 +53,18 @@ class SlideDeckApp extends StatelessWidget {
   /// スライド遷移アニメーション。
   final FlutterDeckTransition transition;
 
+  /// スライドの大きさ。省略時は [defaultSlideSize]（16:9 の 1920x1080 を
+  /// 画面に合わせて拡大縮小）。画面いっぱいに広げたいときは
+  /// `FlutterDeckSlideSize.responsive()` を渡す（その場合、16:9 以外の画面で
+  /// はみ出さないかは各スライド側で面倒を見ること）。
+  final FlutterDeckSlideSize? slideSize;
+
+  /// 既定のスライドの大きさ。slide_kit の部品はこの大きさを前提に組んでいる。
+  static final defaultSlideSize = FlutterDeckSlideSize.fromAspectRatio(
+    aspectRatio: const FlutterDeckAspectRatio.ratio16x9(),
+    resolution: const FlutterDeckResolution.fhd(),
+  );
+
   @override
   Widget build(BuildContext context) {
     final light = lightTheme ?? SlideTheme.light();
@@ -60,6 +77,7 @@ class SlideDeckApp extends StatelessWidget {
         lightTheme: light,
         darkTheme: dark,
         configuration: FlutterDeckConfiguration(
+          slideSize: slideSize ?? defaultSlideSize,
           transition: transition,
           controls: const FlutterDeckControlsConfiguration(
             presenterToolbarVisible: true,
