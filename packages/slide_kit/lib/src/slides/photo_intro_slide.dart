@@ -287,9 +287,10 @@ class _ProfilePopup extends StatelessWidget {
 /// 白い縁取りの丸い顔写真がふわっと現れる。もう 1 回で、丸の左に
 /// プロフィールが出る。その次で次のスライドへ進む。
 ///
-/// 丸の中の写真は [face]。省略すると [SpeakerProfile.avatar] を使う。
-/// 顔写真を差し替えるときは、登壇側の `assets/images/` に置いて
-/// `face: AssetImage('assets/images/xxx.jpg')` を渡す。
+/// 丸の中の写真は [face]。既定は slide_kit の `me_absent_round.jpg`。
+/// 差し替えるときは、登壇側の `assets/images/` に置いて
+/// `face: AssetImage('assets/images/xxx.jpg')` を渡し、顔の位置を
+/// [faceFocus]、寄り具合を [faceZoom] で合わせる。
 ///
 /// 丸の位置と大きさはスライドに対する割合で決めるので、16:9 でも 16:10 でも
 /// 右上の同じ場所に出る。
@@ -303,7 +304,12 @@ class AbsentPhotoIntroSlide extends FlutterDeckSlideWidget {
       'assets/images/FlutterKaigi2026_group.jpg',
       package: 'slide_kit',
     ),
-    this.face,
+    this.face = const AssetImage(
+      'assets/images/me_absent_round.jpg',
+      package: 'slide_kit',
+    ),
+    this.faceFocus = const Offset(0.56, 0.36),
+    this.faceZoom = 1.8,
     this.faceDiameterFraction = 0.26,
     this.faceMarginFraction = const Offset(0.04, 0.06),
     this.title = '👋 よわよわエンジニア is 誰',
@@ -328,8 +334,14 @@ class AbsentPhotoIntroSlide extends FlutterDeckSlideWidget {
   /// 背景に敷く集合写真。
   final ImageProvider background;
 
-  /// 右上の丸に入れる顔写真。省略時は [SpeakerProfile.avatar]。
-  final ImageProvider? face;
+  /// 右上の丸に入れる顔写真（正方形を想定）。
+  final ImageProvider face;
+
+  /// 顔の中心（写真内の割合 0..1）。丸の真ん中に来るように写真をずらす。
+  final Offset faceFocus;
+
+  /// 写真をどれだけ寄せるか。1 で写真全体が丸に収まる。
+  final double faceZoom;
 
   /// 丸の直径（スライドの高さに対する割合）。
   final double faceDiameterFraction;
@@ -345,7 +357,9 @@ class AbsentPhotoIntroSlide extends FlutterDeckSlideWidget {
       builder: (context) => FlutterDeckSlideStepsBuilder(
         builder: (context, stepNumber) => _AbsentPhotoIntroBody(
           background: background,
-          face: face ?? profile.avatar,
+          face: face,
+          faceFocus: faceFocus,
+          faceZoom: faceZoom,
           faceDiameterFraction: faceDiameterFraction,
           faceMarginFraction: faceMarginFraction,
           profile: profile,
@@ -361,6 +375,8 @@ class _AbsentPhotoIntroBody extends StatelessWidget {
   const _AbsentPhotoIntroBody({
     required this.background,
     required this.face,
+    required this.faceFocus,
+    required this.faceZoom,
     required this.faceDiameterFraction,
     required this.faceMarginFraction,
     required this.profile,
@@ -370,6 +386,8 @@ class _AbsentPhotoIntroBody extends StatelessWidget {
 
   final ImageProvider background;
   final ImageProvider face;
+  final Offset faceFocus;
+  final double faceZoom;
   final double faceDiameterFraction;
   final Offset faceMarginFraction;
   final SpeakerProfile profile;
@@ -407,7 +425,12 @@ class _AbsentPhotoIntroBody extends StatelessWidget {
                     scale: showFace ? 1 : 0.6,
                     duration: _duration,
                     curve: Curves.easeOutBack,
-                    child: _FaceCircle(face: face, diameter: diameter),
+                    child: _FaceCircle(
+                      face: face,
+                      focus: faceFocus,
+                      zoom: faceZoom,
+                      diameter: diameter,
+                    ),
                   ),
                 ),
               ),
@@ -424,7 +447,12 @@ class _AbsentPhotoIntroBody extends StatelessWidget {
                     offset: showProfile ? Offset.zero : const Offset(0.08, 0),
                     duration: _duration,
                     curve: Curves.easeOut,
-                    child: Center(child: _AbsentProfileCard(profile: profile)),
+                    // 丸と同じ高さに収める（文字が多くても縮むだけ）。
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: _AbsentProfileCard(profile: profile),
+                    ),
                   ),
                 ),
               ),
@@ -437,9 +465,16 @@ class _AbsentPhotoIntroBody extends StatelessWidget {
 }
 
 class _FaceCircle extends StatelessWidget {
-  const _FaceCircle({required this.face, required this.diameter});
+  const _FaceCircle({
+    required this.face,
+    required this.focus,
+    required this.zoom,
+    required this.diameter,
+  });
 
   final ImageProvider face;
+  final Offset focus;
+  final double zoom;
   final double diameter;
 
   @override
@@ -458,18 +493,39 @@ class _FaceCircle extends StatelessWidget {
         ],
       ),
       child: ClipOval(
-        child: Image(
-          image: face,
-          fit: BoxFit.cover,
-          // 顔写真が未配置でも、丸の形は崩さない。
-          errorBuilder: (context, error, stack) => ColoredBox(
-            color: const Color(0xFFE0E0E0),
-            child: Icon(
-              Icons.person,
-              size: diameter * 0.6,
-              color: const Color(0xFF9E9E9E),
-            ),
-          ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // 写真を zoom 倍に広げ、顔の中心（focus）が丸の真ん中に来るよう
+            // ずらす。丸の縁に写真の外側が見えないよう、ずらし幅は抑える。
+            final inner = constraints.biggest.shortestSide;
+            final size = inner * math.max(zoom, 1);
+            final left = (inner / 2 - focus.dx * size).clamp(inner - size, 0.0);
+            final top = (inner / 2 - focus.dy * size).clamp(inner - size, 0.0);
+            return Stack(
+              clipBehavior: Clip.hardEdge,
+              children: [
+                Positioned(
+                  left: left,
+                  top: top,
+                  width: size,
+                  height: size,
+                  child: Image(
+                    image: face,
+                    fit: BoxFit.cover,
+                    // 顔写真が未配置でも、丸の形は崩さない。
+                    errorBuilder: (context, error, stack) => ColoredBox(
+                      color: const Color(0xFFE0E0E0),
+                      child: Icon(
+                        Icons.person,
+                        size: diameter * 0.6,
+                        color: const Color(0xFF9E9E9E),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
