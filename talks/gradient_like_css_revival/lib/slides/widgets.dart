@@ -432,6 +432,63 @@ class TitleContent extends StatelessWidget {
   }
 }
 
+// ══════════ 章扉 ══════════
+
+/// 章扉。大きな通し番号＋アクセントバー付きのタイトル。
+///
+/// slide_kit の `SectionDividerLayout` は、タイトル行の
+/// `CrossAxisAlignment.stretch` が縦の制約なしで描かれて例外になるため、
+/// この登壇では同じ見た目のものをこちらで持つ。
+class SectionContent extends StatelessWidget {
+  const SectionContent({
+    super.key,
+    required this.label,
+    required this.title,
+    this.subtitle,
+    this.accent = AppColors.blue,
+  });
+
+  final String label;
+  final String title;
+  final String? subtitle;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return SlideFrame(
+      alignment: Alignment.centerLeft,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 40,
+              fontWeight: FontWeight.bold,
+              color: accent,
+              letterSpacing: 4,
+            ),
+          ),
+          const SizedBox(height: SlideSpacing.md),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SlideDecoration.accentBar(color: accent, width: 12, height: 96),
+              const SizedBox(width: SlideSpacing.lg),
+              Flexible(child: Text(title, style: SlideTextStyles.headline)),
+            ],
+          ),
+          if (subtitle != null) ...[
+            const SizedBox(height: SlideSpacing.lg),
+            Text(subtitle!, style: SlideTextStyles.caption),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 // ══════════ タイムライン ══════════
 
 class TimelineEntry {

@@ -61,7 +61,7 @@ List<FlutterDeckSlideWidget> get slides => [
 
       // ══════════ パッケージ紹介と作った経緯（3分）══════════
 
-      const SectionDividerLayout(
+      const SectionContent(
         label: '01',
         title: 'gradient_like_css って？',
         subtitle: 'CSS の linear-gradient を、Flutter にそのまま貼れるパッケージ',
@@ -164,7 +164,7 @@ List<FlutterDeckSlideWidget> get slides => [
 
       // ══════════ Claude Duet で再始動（5分）══════════
 
-      const SectionDividerLayout(
+      const SectionContent(
         label: '02',
         title: 'Claude Duet で再始動',
         subtitle: 'チャットで相談しながら、AI がブランチに実装していく',
@@ -237,7 +237,7 @@ List<FlutterDeckSlideWidget> get slides => [
 
       // ══════════ 見どころ（4分）══════════
 
-      const SectionDividerLayout(
+      const SectionContent(
         label: '03',
         title: '見どころ',
         subtitle: 'ブラウザと「同じ」と言い切るために',

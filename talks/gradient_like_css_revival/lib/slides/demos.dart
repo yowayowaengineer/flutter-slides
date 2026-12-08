@@ -120,7 +120,7 @@ class _CssPlaygroundState extends State<CssPlayground> {
               children: [
                 Expanded(flex: 3, child: _buildPreview()),
                 const SizedBox(width: SlideSpacing.lg),
-                SizedBox(width: 460, child: _buildControls()),
+                SizedBox(width: 560, child: _buildControls()),
               ],
             ),
           ),
@@ -233,30 +233,34 @@ class _CssPlaygroundState extends State<CssPlayground> {
         const SizedBox(height: SlideSpacing.md),
         Text('プリセット', style: SlideTextStyles.caption),
         const SizedBox(height: SlideSpacing.xs),
-        Expanded(
-          child: ListView(
-            children: [
-              for (final preset in cssPresets)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: OutlinedButton(
-                    onPressed: () => _select(preset),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.deckText,
-                      side: BorderSide(
-                        color: _controller.text == preset.css
-                            ? AppColors.pink
-                            : Colors.white.withValues(alpha: 0.2),
-                        width: 2,
-                      ),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      textStyle: SlideTextStyles.body.copyWith(fontSize: 26),
+        // 全部が 1 画面に収まるよう 2 列に並べる（スクロールさせない）。
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            for (final preset in cssPresets)
+              SizedBox(
+                width: 275,
+                child: OutlinedButton(
+                  onPressed: () => _select(preset),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.deckText,
+                    side: BorderSide(
+                      color: _controller.text == preset.css
+                          ? AppColors.pink
+                          : Colors.white.withValues(alpha: 0.2),
+                      width: 2,
                     ),
-                    child: Text(preset.label),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 14,
+                    ),
+                    textStyle: SlideTextStyles.body.copyWith(fontSize: 22),
                   ),
+                  child: Text(preset.label, maxLines: 1),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ],
     );
