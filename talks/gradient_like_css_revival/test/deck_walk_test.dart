@@ -37,12 +37,15 @@ Future<void> _walk(WidgetTester tester, Size size) async {
   await tester.pumpWidget(SlideDeckApp(slides: slides));
   await tester.pump(const Duration(seconds: 1));
 
+  // スライドの途中で段階表示（steps）があるので、Thanks に着くまで → を押す。
   var checkedDemo = false;
-  for (var i = 1; i < slides.length; i++) {
+  final maxPresses = slides.length + 10;
+  for (var press = 1; press <= maxPresses; press++) {
+    if (find.text('Thanks!!').evaluate().isNotEmpty) break;
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
-    expect(tester.takeException(), isNull, reason: '$size の ${i + 1} 枚目');
+    expect(tester.takeException(), isNull, reason: '$size の $press 回目の →');
 
     if (!checkedDemo && find.byType(CssPlayground).evaluate().isNotEmpty) {
       checkedDemo = true;
