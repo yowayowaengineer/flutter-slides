@@ -637,14 +637,14 @@ class _FlowStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 260,
+      height: 320,
       padding: const EdgeInsets.all(SlideSpacing.md),
       decoration: SlideDecoration.card(accent: card.color),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (card.emoji != null)
-            Text(card.emoji!, style: const TextStyle(fontSize: 56)),
+            Text(card.emoji!, style: const TextStyle(fontSize: 48)),
           const SizedBox(height: SlideSpacing.sm),
           Text(
             card.title,
