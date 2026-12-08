@@ -35,6 +35,7 @@ void main() {
     });
   }
 
+  // 次のスライドのフッターは歩き続けるので、pumpAndSettle ではなく時間で進める。
   testWidgets('クリックと → でコメントが 1 件ずつ出る', (tester) async {
     tester.view.physicalSize = const Size(1536, 830);
     tester.view.devicePixelRatio = 1;
@@ -47,21 +48,21 @@ void main() {
         ],
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('@shinriyo'), findsNothing);
 
     // 中身の余白をタップしても、外側の GestureDetector（opaque）が受け取る。
     await tester.tap(find.byType(QiitaThreadContent), warnIfMissed: false);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('@shinriyo'), findsOneWidget);
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('@azukisiromochi(あずきしろもち)'), findsOneWidget);
 
     for (var i = 2; i < qiitaComments.length; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
     }
     expect(find.text('next'), findsNothing);
     expect(
@@ -70,7 +71,7 @@ void main() {
     );
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('next'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
