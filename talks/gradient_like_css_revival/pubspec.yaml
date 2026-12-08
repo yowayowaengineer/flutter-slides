@@ -1,0 +1,43 @@
+name: gradient_like_css_revival
+description: "岡山.Flutter 登壇: 放置していた gradient_like_css を Claude Duet と 2.0.0 まで出した話"
+publish_to: none
+
+version: 1.0.0+1
+
+resolution: workspace
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # 共通部品
+  slide_kit:
+    path: ../../packages/slide_kit
+
+  # 登壇でよく使う依存（必要に応じて増減）
+  flutter_deck: ^0.28.1
+  flutter_screenutil: ^5.9.3
+  gap: ^3.0.1
+
+  # この登壇の主役。デッキ内のグラデーションも CSS の文字列で書いている。
+  # 2.0.0 は 2026-12-12 に pub.dev で公開予定。それまでは main の
+  # 2.0.0 マージ後のコミットを git で参照する。公開されたら
+  #   gradient_like_css: ^2.0.0
+  # に置き換える。
+  gradient_like_css:
+    git:
+      url: https://github.com/azukisiromochi/gradient_like_css.git
+      ref: adcab452b3b966a1b33bbcf6bb0cb3ff649564fb
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

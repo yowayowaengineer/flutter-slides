@@ -1,0 +1,54 @@
+name: Check a talk
+
+# 登壇資料の作業ブランチで、解析・テスト・web ビルドが通るかを確かめる。
+# 公開（gh-pages へのデプロイ）はしない。公開は deploy-pages.yml（タグ）で行う。
+
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'talks/gradient_like_css_revival/**'
+      - 'packages/slide_kit/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/check-talk.yml'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: talks/gradient_like_css_revival
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read Flutter version from .fvmrc
+        id: fvm
+        working-directory: .
+        run: echo "flutter=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.flutter }}
+          channel: stable
+          cache: true
+
+      - name: pub get
+        working-directory: .
+        run: flutter pub get
+
+      - name: Format (差分を表示するだけ)
+        continue-on-error: true
+        run: dart format --output=none --set-exit-if-changed . || (dart format . && git diff && exit 1)
+
+      - name: Analyze
+        if: ${{ !cancelled() }}
+        run: flutter analyze
+
+      - name: Test
+        if: ${{ !cancelled() }}
+        run: flutter test
+
+      - name: Build web
+        if: ${{ !cancelled() }}
+        run: flutter build web --release
