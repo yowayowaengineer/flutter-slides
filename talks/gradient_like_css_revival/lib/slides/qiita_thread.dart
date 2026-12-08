@@ -585,7 +585,8 @@ const _codeColors = {
 
 final _token = RegExp(
   r'(?<comment>//[^\n]*)'
-  r"|(?<string>'(?:[^'\\\n]|\\.)*'|" r'"(?:[^"\\\n]|\\.)*")'
+  r"|(?<string>'(?:[^'\\\n]|\\.)*'|"
+  r'"(?:[^"\\\n]|\\.)*")'
   r'|(?<tag></?[A-Za-z][\w-]*|/?>)'
   r'|(?<number>#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b|0x[0-9A-Fa-f]+'
   r'|-?\b\d+(?:\.\d+)?(?:%|px|deg)?)'

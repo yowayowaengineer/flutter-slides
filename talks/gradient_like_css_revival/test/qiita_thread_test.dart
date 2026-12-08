@@ -50,7 +50,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('@shinriyo'), findsNothing);
 
-    await tester.tap(find.byType(QiitaThreadContent));
+    // 中身の余白をタップしても、外側の GestureDetector（opaque）が受け取る。
+    await tester.tap(find.byType(QiitaThreadContent), warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(find.text('@shinriyo'), findsOneWidget);
 
@@ -63,7 +64,10 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.text('next'), findsNothing);
-    expect(find.textContaining('角度よくわかりませんね'), findsOneWidget);
+    expect(
+      find.textContaining('角度よくわかりませんね', findRichText: true),
+      findsOneWidget,
+    );
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pumpAndSettle();
