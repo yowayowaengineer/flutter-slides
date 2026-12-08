@@ -4,6 +4,7 @@ import 'package:slide_kit/slide_kit.dart';
 
 import 'demos.dart';
 import 'gradients.dart';
+import 'qiita_thread.dart';
 import 'widgets.dart';
 
 /// 岡山.Flutter（2026-12-12, 20 分）
@@ -77,7 +78,7 @@ List<FlutterDeckSlideWidget> get slides => [
       const CssPlayground().asSlide('/demo'),
 
       // Qiita のコメント欄ふうに「コメントが届いた」場面を見せる。
-      const QiitaCommentContent().asSlide('/qiita-comment'),
+      QiitaThreadSlide(),
 
       const TimelineContent(
         title: '作ったきっかけは、Qiita のコメント',
