@@ -2,7 +2,8 @@
 ///
 /// - [SlideDeckApp]: 各登壇アプリのルート（テーマ・歩くフッター込み）
 /// - [WalkingFooter]: フッターを歩くドット絵キャラクター
-/// - [WhoAmISlide] / [SpeakerProfile]: 自己紹介スライドとプロフィール
+/// - [WhoAmISlide] / [PhotoIntroSlide] / [AbsentPhotoIntroSlide]（自己紹介2）/
+///   [SpeakerProfile]: 自己紹介スライドとプロフィール
 /// - レイアウト部品: [TitleLayout] / [SectionDividerLayout] / [BigMessageLayout]
 ///   / [BulletLayout] / [AgendaLayout] / [TwoColumnLayout] / [ComparisonLayout]
 ///   / [CardsLayout] / [QuoteLayout] / [CodeLayout] / [CaptionedImageLayout]

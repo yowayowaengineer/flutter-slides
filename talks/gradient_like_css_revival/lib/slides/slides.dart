@@ -58,8 +58,11 @@ List<FlutterDeckSlideWidget> get slides => [
         subtitle: 'gradient_like_css × Claude Duet',
       ).asSlide('/title'),
 
-      // 自己紹介（いつもの: 写真＋タップでスポットライト）
-      PhotoIntroSlide(),
+      // 自己紹介2: FlutterKaigi 2026 の集合写真に自分はいないので、
+      // 集合写真の「お休みの人」のように右上に丸く載せる。タップでプロフィール。
+      // 丸に入れる顔写真を差し替えるときは assets/images/ に置いて
+      // face: const AssetImage('assets/images/xxx.jpg') を渡す。
+      AbsentPhotoIntroSlide(),
 
       // ══════════ パッケージ紹介と作った経緯（3分）══════════
 

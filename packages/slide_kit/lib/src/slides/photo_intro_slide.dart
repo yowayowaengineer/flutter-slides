@@ -279,3 +279,171 @@ class _ProfilePopup extends StatelessWidget {
     );
   }
 }
+
+/// 自己紹介2: 集合写真に写っていない人を、右上の丸い写真で表す。
+///
+/// 卒業アルバムや集合写真で、当日休んだ人を右上に丸く切り抜いて載せる
+/// あの表現。背景いっぱいに集合写真を敷き、右上に白い縁取りの丸い顔写真を
+/// 置く。タップすると丸い写真にスポットライトが当たり、プロフィールカードが
+/// 出る。
+///
+/// 丸の中の写真は [face]。省略すると [SpeakerProfile.avatar] を使う。
+/// 顔写真を差し替えるときは、登壇側の `assets/images/` に置いて
+/// `face: AssetImage('assets/images/xxx.jpg')` を渡す。
+///
+/// 丸の位置と大きさはスライドに対する割合で決めるので、16:9 でも 16:10 でも
+/// 右上の同じ場所に出る。
+///
+/// 既定は FlutterKaigi 2026 の集合写真＋[SpeakerProfile.yowayowa]。
+class AbsentPhotoIntroSlide extends FlutterDeckSlideWidget {
+  AbsentPhotoIntroSlide({
+    super.key,
+    this.profile = SpeakerProfile.yowayowa,
+    this.background = const AssetImage(
+      'assets/images/FlutterKaigi2026_group.jpg',
+      package: 'slide_kit',
+    ),
+    this.face,
+    this.faceDiameterFraction = 0.26,
+    this.faceMarginFraction = const Offset(0.04, 0.06),
+    this.title = '👋 よわよわエンジニア is 誰',
+    String route = '/who-am-i',
+  }) : super(
+          configuration: FlutterDeckSlideConfiguration(
+            route: route,
+            header: FlutterDeckHeaderConfiguration(title: title),
+          ),
+        );
+
+  final SpeakerProfile profile;
+
+  /// 背景に敷く集合写真。
+  final ImageProvider background;
+
+  /// 右上の丸に入れる顔写真。省略時は [SpeakerProfile.avatar]。
+  final ImageProvider? face;
+
+  /// 丸の直径（スライドの高さに対する割合）。
+  final double faceDiameterFraction;
+
+  /// 丸の右上の余白（スライドの幅・高さに対する割合）。
+  final Offset faceMarginFraction;
+
+  final String title;
+
+  @override
+  FlutterDeckSlide build(BuildContext context) {
+    return FlutterDeckSlide.blank(
+      builder: (context) => _AbsentPhotoIntroBody(
+        background: background,
+        face: face ?? profile.avatar,
+        faceDiameterFraction: faceDiameterFraction,
+        faceMarginFraction: faceMarginFraction,
+        profile: profile,
+      ),
+    );
+  }
+}
+
+class _AbsentPhotoIntroBody extends StatefulWidget {
+  const _AbsentPhotoIntroBody({
+    required this.background,
+    required this.face,
+    required this.faceDiameterFraction,
+    required this.faceMarginFraction,
+    required this.profile,
+  });
+
+  final ImageProvider background;
+  final ImageProvider face;
+  final double faceDiameterFraction;
+  final Offset faceMarginFraction;
+  final SpeakerProfile profile;
+
+  @override
+  State<_AbsentPhotoIntroBody> createState() => _AbsentPhotoIntroBodyState();
+}
+
+class _AbsentPhotoIntroBodyState extends State<_AbsentPhotoIntroBody> {
+  final GlobalKey _faceKey = GlobalKey();
+
+  void _showTutorial() {
+    TutorialCoachMark(
+      targets: [
+        TargetFocus(
+          identify: 'speaker',
+          keyTarget: _faceKey,
+          shape: ShapeLightFocus.Circle,
+          contents: [
+            TargetContent(
+              // 丸は右上にあるので、カードは左側に出す。
+              align: ContentAlign.left,
+              builder: (context, controller) =>
+                  _ProfilePopup(profile: widget.profile),
+            ),
+          ],
+        ),
+      ],
+      colorShadow: Colors.black.withValues(alpha: 0.8),
+      textSkip: '閉じる',
+      paddingFocus: 10,
+      opacityShadow: 0.8,
+    ).show(context: context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: _showTutorial,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final diameter = constraints.maxHeight * widget.faceDiameterFraction;
+          final border = diameter * 0.04;
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: Image(image: widget.background, fit: BoxFit.cover),
+              ),
+              Positioned(
+                right: constraints.maxWidth * widget.faceMarginFraction.dx,
+                top: constraints.maxHeight * widget.faceMarginFraction.dy,
+                width: diameter,
+                height: diameter,
+                child: Container(
+                  key: _faceKey,
+                  padding: EdgeInsets.all(border),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.35),
+                        blurRadius: diameter * 0.08,
+                        offset: Offset(0, diameter * 0.02),
+                      ),
+                    ],
+                  ),
+                  child: ClipOval(
+                    child: Image(
+                      image: widget.face,
+                      fit: BoxFit.cover,
+                      // 顔写真が未配置でも、丸の形は崩さない。
+                      errorBuilder: (context, error, stack) => ColoredBox(
+                        color: const Color(0xFFE0E0E0),
+                        child: Icon(
+                          Icons.person,
+                          size: diameter * 0.6,
+                          color: const Color(0xFF9E9E9E),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
