@@ -63,6 +63,8 @@ void main() {
       afterCode: 'after',
       note: 'note',
     ),
+    'qiita-comment': const QiitaCommentContent(),
+    'downloads': const DownloadsChartContent(),
     'bdd': const BddContent(),
     'compression': const CompressionContent(
       before: '放置 4年半 のところを 半日で',

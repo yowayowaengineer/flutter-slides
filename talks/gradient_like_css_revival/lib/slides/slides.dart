@@ -24,8 +24,10 @@ List<FlutterDeckSlideWidget> get slides => [
         '/abandoned',
       ),
 
+      const DownloadsChartContent().asSlide('/still-used'),
+
       const ArrivedItemsContent(
-        title: 'でも、まだ使ってくれている人がいた',
+        title: 'PR や Issue も届いていた',
         items: [
           ArrivedItem(
             kind: 'PR',
@@ -71,19 +73,21 @@ List<FlutterDeckSlideWidget> get slides => [
       // 文字入力中は ← → がカーソル移動。Esc / Enter で抜けてから次へ。
       const CssPlayground().asSlide('/demo'),
 
+      // Qiita のコメント欄ふうに「コメントが届いた」場面を見せる。
+      const QiitaCommentContent().asSlide('/qiita-comment'),
+
       const TimelineContent(
         title: '作ったきっかけは、Qiita のコメント',
         entries: [
           TimelineEntry('2020.01', 'Qiita「Flutter グラデーションいろいろ」を書く'),
           TimelineEntry(
             'コメント',
-            'shinriyo さん「デザインツールが出す CSS、Flutter でどう書く？」',
+            'shinriyo さんからコメントが届く',
             highlight: true,
           ),
           TimelineEntry('2021.01', 'gradient_like_css を公開＋記事を書く'),
           TimelineEntry('2022.05', '1.0.1（null safety 対応）…を最後に止まる'),
         ],
-        note: 'コメントの例: 162.42deg（300×300）、27.61deg（26×16）',
       ).asSlide('/origin'),
 
       const BigMessageLayout(
@@ -342,12 +346,12 @@ CssLinearGradient linearGradient(
 
       const PunchFrame(
         children: [
-          Text('あの頃あきらめた実装も', style: punchTextStyle),
+          Text('あの頃あきらめたパッケージも、システムも', style: punchTextStyle),
           SizedBox(height: SlideSpacing.lg),
           GradientText('いまなら、いけるかも', fontSize: 120),
           SizedBox(height: SlideSpacing.xl),
           Text(
-            '放置しているパッケージ、もう一度さわってみませんか？',
+            '放置しているパッケージやシステム、もう一度さわってみませんか？',
             style: TextStyle(fontSize: 40, color: AppColors.deckText),
           ),
         ],

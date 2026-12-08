@@ -853,7 +853,7 @@ class CoverContent extends StatelessWidget {
     return PunchFrame(
       children: [
         const Text(
-          '岡山.Flutter',
+          '岡山.Flutter #3',
           style: TextStyle(
             fontSize: 200,
             fontWeight: FontWeight.w900,
@@ -911,6 +911,195 @@ class ThanksContent extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// 「まだ使われていた」の証拠。pub.dev の Weekly Downloads のグラフ。
+class DownloadsChartContent extends StatelessWidget {
+  const DownloadsChartContent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SlideFrame(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SlideHeading('でも、まだダウンロードされていた'),
+          const SizedBox(height: SlideSpacing.lg),
+          Expanded(
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.all(SlideSpacing.md),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: Image.asset(
+                  'assets/images/weekly_downloads.png',
+                  filterQuality: FilterQuality.medium,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: SlideSpacing.md),
+          Text(
+            'pub.dev の Weekly Downloads（2026.01.10 – 2026.12.05）',
+            textAlign: TextAlign.center,
+            style: SlideTextStyles.caption,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Qiita の記事にコメントが届いた場面。見た目だけ Qiita のコメント欄に寄せる。
+///
+/// 本文はコメントの要旨（原文ではない）。
+class QiitaCommentContent extends StatelessWidget {
+  const QiitaCommentContent({super.key});
+
+  static const _qiitaGreen = Color(0xFF55C500);
+  static const _ink = Color(0xFF333333);
+
+  @override
+  Widget build(BuildContext context) {
+    return SlideFrame(
+      child: Center(
+        child: SizedBox(
+          width: 1500,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 記事のヘッダー
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: _qiitaGreen,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Text(
+                      'Qiita',
+                      style: TextStyle(
+                        fontSize: 36,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: SlideSpacing.md),
+                  Expanded(
+                    child: Text(
+                      'Flutter グラデーションいろいろ 🎨',
+                      style: SlideTextStyles.subtitle.copyWith(
+                        fontSize: 44,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '2020/01/15 投稿',
+                    style: SlideTextStyles.caption.copyWith(fontSize: 26),
+                  ),
+                ],
+              ),
+              const SizedBox(height: SlideSpacing.lg),
+              Text(
+                '💬 コメントが届きました',
+                style: SlideTextStyles.subtitle.copyWith(
+                  fontSize: 36,
+                  color: _qiitaGreen,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: SlideSpacing.md),
+              // コメント欄
+              Container(
+                padding: const EdgeInsets.all(SlideSpacing.lg),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 72,
+                          height: 72,
+                          alignment: Alignment.center,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFFE8F5D9),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Text(
+                            's',
+                            style: TextStyle(
+                              fontSize: 40,
+                              fontWeight: FontWeight.bold,
+                              color: _qiitaGreen,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: SlideSpacing.md),
+                        const Text(
+                          '@shinriyo',
+                          style: TextStyle(
+                            fontSize: 36,
+                            fontWeight: FontWeight.bold,
+                            color: _ink,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: SlideSpacing.md),
+                    const Text(
+                      'デザインツールが出す CSS のグラデーション、'
+                      'Flutter だとどう書けばいいでしょう？',
+                      style: TextStyle(fontSize: 40, color: _ink, height: 1.5),
+                    ),
+                    const SizedBox(height: SlideSpacing.md),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(SlideSpacing.md),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF6F6F4),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'background: linear-gradient($goldCss);\n'
+                          'background: linear-gradient($redCss);',
+                          style: SlideTextStyles.code.copyWith(
+                            fontSize: 30,
+                            color: _ink,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: SlideSpacing.sm),
+              Text(
+                '※ 本文は要旨です',
+                style: SlideTextStyles.caption.copyWith(fontSize: 22),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
