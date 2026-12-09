@@ -15,7 +15,8 @@ const _windowSizes = {
   '16:10 1536x960（125% 表示）': Size(1536, 960),
 };
 
-const _logo = AssetImage('assets/images/logo_512x512.png', package: 'slide_kit');
+const _logo =
+    AssetImage('assets/images/logo_512x512.png', package: 'slide_kit');
 const _idle = AssetImage('assets/images/player-idle.png', package: 'slide_kit');
 
 Finder _image(ImageProvider provider) => find.byWidgetPredicate(
