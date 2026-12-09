@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_deck/flutter_deck.dart';
 
+import '../app/slide_canvas.dart';
+
 /// slide_kit にバンドルされたアセット。
 const _package = 'slide_kit';
 
@@ -147,8 +149,12 @@ class _WalkingFooterState extends State<WalkingFooter>
   @override
   Widget build(BuildContext context) {
     final characterSize = widget.characterSize;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
+    // 画面（ウィンドウ）ではなく、スライドの大きさで折り返し位置を出す。
+    // スライドは 1920x1080 で組んで画面に合わせて縮小するので、画面の幅で
+    // 計算すると 16:10 のノートなどで右端が内側に寄ってしまう。
+    final canvas = SlideCanvas.sizeOf(context);
+    final screenWidth = canvas.width;
+    final screenHeight = canvas.height;
     final footerTop = screenHeight * 0.89;
     const logoPosition = 100.0;
     const rightMargin = 100.0;

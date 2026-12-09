@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../footer/walking_footer.dart';
 import '../theme/slide_theme.dart';
+import 'slide_canvas.dart';
 
 /// 各登壇アプリのルートウィジェット。
 ///
@@ -65,12 +66,15 @@ class SlideDeckApp extends StatelessWidget {
     resolution: const FlutterDeckResolution.fhd(),
   );
 
+  /// [defaultSlideSize] で組むときのスライドの大きさ（拡大縮小する前）。
+  static const defaultCanvasSize = Size(1920, 1080);
+
   @override
   Widget build(BuildContext context) {
     final light = lightTheme ?? SlideTheme.light();
     final dark = darkTheme ?? SlideTheme.dark();
 
-    return ScreenUtilInit(
+    final deck = ScreenUtilInit(
       designSize: designSize,
       builder: (context, child) => FlutterDeckApp(
         slides: slides,
@@ -109,5 +113,10 @@ class SlideDeckApp extends StatelessWidget {
         ),
       ),
     );
+
+    // 既定の固定サイズで組むときは、フッターなどが画面ではなくスライドの
+    // 大きさで位置を計算できるように、キャンバスの大きさを渡しておく。
+    if (slideSize != null) return deck;
+    return SlideCanvas(size: defaultCanvasSize, child: deck);
   }
 }

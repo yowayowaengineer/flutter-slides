@@ -2,6 +2,7 @@
 ///
 /// - [SlideDeckApp]: 各登壇アプリのルート（テーマ・歩くフッター込み）
 /// - [WalkingFooter]: フッターを歩くドット絵キャラクター
+/// - [SlideCanvas]: 拡大縮小する前のスライドの大きさ
 /// - [WhoAmISlide] / [PhotoIntroSlide] / [AbsentPhotoIntroSlide]（自己紹介2）/
 ///   [SpeakerProfile]: 自己紹介スライドとプロフィール
 /// - レイアウト部品: [TitleLayout] / [SectionDividerLayout] / [BigMessageLayout]
@@ -13,6 +14,7 @@
 ///   [SlideSpacing] / [SlideDecoration]
 library;
 
+export 'src/app/slide_canvas.dart';
 export 'src/app/slide_deck_app.dart';
 export 'src/design/slide_tokens.dart';
 export 'src/footer/walking_footer.dart';
