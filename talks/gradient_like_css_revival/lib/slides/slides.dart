@@ -253,6 +253,38 @@ List<FlutterDeckSlideWidget> get slides => [
 
       const AngleComparison().asSlide('/angle'),
 
+      // 1 行との対比。2.0.0 の中身（箱の大きさを見て begin / end を計算し直す）を
+      // 色 2 つ・to bottom right だけに絞って、標準の LinearGradient で書いたもの。
+      const CodeComparisonLayout(
+        title: 'ブラウザと同じ見た目を、標準で書くと…',
+        badLabel: '😢 Flutter 標準でブラウザと同じにすると',
+        goodLabel: '😍 gradient_like_css なら1行',
+        badCode: '''class ToBottomRight extends LinearGradient {
+  const ToBottomRight({required super.colors});
+
+  @override
+  Shader createShader(Rect rect, {TextDirection? textDirection}) {
+    final w = rect.width, h = rect.height;
+    // 角へ向かう線の向きは、箱の形で変わる
+    final dir = Offset(h, w) / Offset(h, w).distance;
+    final len = (w * dir.dx).abs() + (h * dir.dy).abs();
+    final end = dir * (len / 2);
+    return LinearGradient(
+      begin: Alignment(-end.dx / (w / 2), -end.dy / (h / 2)),
+      end: Alignment(end.dx / (w / 2), end.dy / (h / 2)),
+      colors: colors,
+    ).createShader(rect, textDirection: textDirection);
+  }
+}
+
+// 使う側
+ToBottomRight(colors: [Color(0xFFEF97B0), Color(0xFF5EC9F7)])''',
+        goodCode: "linearGradient('to bottom right, #EF97B0, #5EC9F7')",
+        note: '※ 左は色 2 つ・to bottom right だけ。% の位置・角度・rgb()・'
+            'repeating まで書くと、もっと長くなる',
+        fontSize: 26,
+      ).asSlide('/standard-vs-one-line'),
+
       const FlowContent(
         title: 'ブラウザと画素単位で比べる CI',
         steps: [
