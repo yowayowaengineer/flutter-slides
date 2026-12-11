@@ -34,9 +34,8 @@ void main() {
       final mine = const ToBottomRight(
         colors: [Color(0xFFEF97B0), Color(0xFF5EC9F7)],
       ).resolve(rect);
-      final css = (linearGradient('to bottom right, #EF97B0, #5EC9F7')
-              as CssLinearGradient)
-          .resolve(size);
+      final css =
+          linearGradient('to bottom right, #EF97B0, #5EC9F7').resolve(size);
 
       final cssBegin = css.begin as Alignment;
       final cssEnd = css.end as Alignment;
